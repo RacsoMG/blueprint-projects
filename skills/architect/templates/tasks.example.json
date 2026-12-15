@@ -1,0 +1,51 @@
+{
+  "feature": "shopping-cart",
+  "build_command": "./mvnw -q verify",
+  "test_command": "./mvnw -q test -Dtest={TestClass}",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Contracts: DTOs, MetodoPago interface, error model, Flyway migration",
+      "depends_on": [],
+      "files": ["src/main/java/shop/domain/", "src/main/resources/db/migration/V7__cart_payments.sql"],
+      "covers": [],
+      "patterns": ["Strategy (interface only)"],
+      "api_rules": [],
+      "done_when": "compiles; migration applies on empty DB",
+      "status": "todo"
+    },
+    {
+      "id": "T2",
+      "title": "Cart endpoints with cursor pagination",
+      "depends_on": ["T1"],
+      "files": ["src/main/java/shop/cart/", "src/test/java/shop/cart/"],
+      "covers": ["AC-1"],
+      "patterns": [],
+      "api_rules": ["naming", "pagination", "nested-routes", "versioning", "security"],
+      "done_when": "CarritoControllerTest green",
+      "status": "todo"
+    },
+    {
+      "id": "T3",
+      "title": "Payments: Strategy per method + Idempotency-Key",
+      "depends_on": ["T1"],
+      "files": ["src/main/java/shop/pago/", "src/test/java/shop/pago/"],
+      "covers": ["AC-2"],
+      "patterns": ["Strategy", "Facade"],
+      "api_rules": ["idempotency", "security", "rate-limiting"],
+      "done_when": "PagoServiceTest green",
+      "status": "todo"
+    },
+    {
+      "id": "T4",
+      "title": "Integration tests + security/rate-limit wiring",
+      "depends_on": ["T2", "T3"],
+      "files": ["src/main/java/shop/config/", "src/test/java/shop/it/"],
+      "covers": ["AC-1", "AC-2"],
+      "patterns": [],
+      "api_rules": ["security", "rate-limiting"],
+      "done_when": "./mvnw verify green",
+      "status": "todo"
+    }
+  ]
+}

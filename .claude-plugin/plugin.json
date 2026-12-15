@@ -1,0 +1,9 @@
+{
+  "name": "blueprint-projects",
+  "version": "2.0.0",
+  "description": "Spec-driven development for Claude Code. The DABI lifecycle (Define, Architect, Build, Iterate) turns a natural-language idea into a checked blueprint spec, a design that uses 8 essential patterns and 8 REST API rules, parallel build waves, and validation through a dual-model adversarial review that loops until the spec is met.",
+  "author": {
+    "name": "oskri"
+  },
+  "keywords": ["spec-driven-development", "sdd", "dabi", "blueprint", "parallel-agents", "adversarial-review", "design-patterns", "rest", "api-design", "spring"]
+}
